@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bio · Familia Alcobas</title>
+<style>
+body{font-family:system-ui,sans-serif;background:#1a140f;color:#f5ead9;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0;padding:20px;box-sizing:border-box}
+.caja{max-width:360px;width:100%;text-align:center}
+h1{font-size:26px;margin:0 0 8px}
+p{color:#cbb99b;margin:0 0 20px}
+input{width:100%;padding:14px;font-size:18px;border-radius:12px;border:2px solid #8a6d3b;background:#2a2016;color:#fff;box-sizing:border-box;text-align:center}
+button{width:100%;padding:14px;font-size:18px;margin-top:12px;border:0;border-radius:12px;background:#c98a2d;color:#1a140f;font-weight:700}
+label{display:block;margin-top:14px;color:#cbb99b;font-size:15px}
+#error{color:#ff9c9c;min-height:22px;margin-top:10px}
+</style></head><body>
+<div class="caja">
+<h1>🌳 Bio · Familia Alcobas</h1>
+<p>Escribe la clave de la familia para entrar.</p>
+<input id="clave" type="password" autocomplete="current-password" placeholder="Clave">
+<button id="entrar">Entrar</button>
+<label><input id="recordar" type="checkbox" checked style="width:auto"> Recordar en este móvil</label>
+<div id="error"></div>
+</div>
+<script>
+const SAL="K5gnl9t8eqG4SlSKHgrmvw==",IV="j1l0ljOMuq7C+84q",DATOS="BmCnL/cXtw0UF+th0+CVQr1MgaAbVzJ4lIL3difrrFh2jPnBVGScA2AnSxqO3Su9jnnad9+lsi0TdgPIQ6zjFp59HACPe45lCYoojK0NMMx+z8m2K2+cQ3DWtSNPdC8sBIHF6eTZVUWpyizdwMibIsf6Xn9Yy4Wh12oF6/nCTM/H4wzzAEXQ2FDE/yvbUdRq0B6bMO+OrGtKO+2NTHuamoJ5W20D6QG7znP38y6i86SMtwRJwxvI0gNKC4kNjIPZJc1NArFj6fwmRAmLtsGSSUXKIYVcAEh8xfLE4QJDVwPDoudx+5EIPcYwR+yXtH2C/3H5QpWlteNuLCL4FG/HPI+PMol4fa0vNCqbb202fJHDQVKGXeB/fijP4oWWnHXUv8sBPY9EOB+9XuDlwPOZkmHp4L8NkVh/iG0mKpTtzPGdciSrtNP8AlLWp2aExKPk0lxyJv3KF+vQNqVUF5DhLcvwBR/l2290NI7/Ph6CEWz6QFKN09evQqJ79WqhRUZaz5EfPR2aaWwesWtanD3jH34SqER91AhjBy9cT4gCTNQIJ2vyEEL1e69Pv86t+F9+PPYZcdyXgrmbvFOWb4LLPnvEQ7JmnDEZhdhbb2mrrcqLxLVzfGYX7U2FsRn7Rvg8nvyq9D/fRTykoJt/vAThIukunSwlzcYDgkLQwHrd0EzagRXBpNOggZ38V5yhaMPk7Z0IyCtHqTridnlh1DS2YIYTvpL+vkwpLtxGT4DUyrysmnHgcRjMs2IRv76JPBhW+QAI7xHg+hoXk4EkNGIgj8hm6dPphnjO+2Ps4Uh428MSRVHR7Q/9RV8zPxSp1jK/rf4zCv8JfRe+XVWuN+tVmkUnwO6bcr4i+/YhldA4Q18EONOrZJQP+Zzwl0MuEOuq8vlyduA9UcUYCvcQ5GvFcsidtoxwuHg2dyiVXOy52O5SsLY2LlIabAYw+4Ixd/pik2icXSsVvzY7RK1iaGLfqPl9UfTKDUT3/Be7TqCqnpP83oXtzv8tUiGTLbk5qaOpaEn9yMzDVzerOVf//SknPqNcHnM/Zl0U";
+const deB64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function abrir(clave){
+  const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(clave),'PBKDF2',false,['deriveKey']);
+  const llave=await crypto.subtle.deriveKey({name:'PBKDF2',salt:deB64(SAL),iterations:200000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
+  const claro=await crypto.subtle.decrypt({name:'AES-GCM',iv:deB64(IV)},llave,deB64(DATOS));
+  return new TextDecoder().decode(claro);
+}
+async function intentar(clave,guardar){
+  try{
+    const html=await abrir(clave);
+    if(guardar)localStorage.setItem('clave-familia',clave);
+    document.open();document.write(html);document.close();
+  }catch(e){document.getElementById('error').textContent='Esa clave no es. Prueba otra vez.';}
+}
+document.getElementById('entrar').onclick=()=>intentar(document.getElementById('clave').value,document.getElementById('recordar').checked);
+document.getElementById('clave').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('entrar').click();});
+const guardada=localStorage.getItem('clave-familia');
+if(guardada)intentar(guardada,false);
+</script></body></html>
