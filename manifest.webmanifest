@@ -1,0 +1,26 @@
+{
+  "name": "Familia Alcobas",
+  "short_name": "Familia Alcobas",
+  "description": "Árbol genealógico de la familia Alcobas",
+  "lang": "es",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#1a140f",
+  "theme_color": "#1a140f",
+  "icons": [
+    {
+      "src": "icono.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "icono.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}

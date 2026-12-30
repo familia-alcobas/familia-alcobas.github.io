@@ -1,7 +1,15 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bio · Familia Alcobas</title>
+<title>Familia Alcobas · Bio</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1a140f">
+<link rel="icon" href="icono.svg">
+<link rel="apple-touch-icon" href="icono.svg">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Familia Alcobas · Bio">
 <style>
 body{font-family:system-ui,sans-serif;background:#1a140f;color:#f5ead9;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0;padding:20px;box-sizing:border-box}
 .caja{max-width:360px;width:100%;text-align:center}
@@ -16,15 +24,16 @@ label{display:block;margin-top:14px;color:#cbb99b;font-size:15px}
 #error{color:#ff9c9c;min-height:22px;margin-top:10px}
 </style></head><body>
 <div class="caja">
-<h1>🌳 Bio · Familia Alcobas</h1>
+<h1>🌳 Familia Alcobas · Bio</h1>
 <p>Escribe la clave de la familia para entrar.</p>
 <div class="clave-caja"><input id="clave" type="password" autocomplete="current-password" placeholder="Clave"><button id="ojo" type="button" aria-label="Ver la clave">👁️</button></div>
 <button id="entrar">Entrar</button>
 <label><input id="recordar" type="checkbox" checked style="width:auto"> Recordar en este móvil</label>
+<button id="instalar" style="display:none;background:transparent;color:#f5ead9;border:2px solid #8a6d3b">📲 Instalar como aplicación</button>
 <div id="error"></div>
 </div>
 <script>
-const SAL="MKw0I92Hz9Yfgz2sJRqzUQ==",IV="8gL9I0xKaEknbQWK",DATOS="SyG4Kyh6WnkSXcKV52K3VbY+K5+kGb7VjmbjJu27Pt8iWOXBoEW4s4H8Y8xTl0Rnqdn/1rNHE1kue5pQHfD6fU6bdgJpK1CLWGnJgVfM6nW86HBMw/mu0XJ3LMcYCtLWUscnFA61nS9WThaARxx5NC09NGgT1GS9qsisUoz0edrkZvH5KqhhmLmVNJffdQH4gNSZZnoiofZchcM+GI98uUJ/597G382RLWNAZCYiuowh5IdZtB8dJIf0UYD8TsyY1z54eurzY+1PBKIY01zTXZPbW/tPJn8oPJZ6/sm3cplFF5q1+BSoQ10X3k3b9vE6njQDvCF5Pt7Qj3O4hJpQVPldNc0nvylmn22eBdY/i0ZNz8q8RCgQ2C241kej1wz6XQRG5FuezWHOjOe4RiivGUvuRLhR/ilN7EJsQXkC4H59p/MBaPKnFaXVleNc5lTCweDewwvLwDemFs9jDV4QR6vH1JN3e3OtGXoSE5g6jtZ4hEt6PvXB9HvxzsX/NfcjB8IxiYYdHZCUmUUQcTS7p61ZHyiiJGu4Qn3JMdgGUVRd277sUJdz5OLlWnfWeU8pMyq9Wpgcjck+c9O8NJdS/xZ36f+n348263izyCVAFNk4DacKi4JKRzlb71XiMM6ElPwU7WmP5wDfS3eAGAGxB121mMKnLkc3N2PJ+t9uDs/uxCFKOzr/eVIQLuR+sFbd4qQyxlUYD7GATNvptvmcXAT6IdV+z+sIzpj2ZkOBa77J4HGiQ9GiU6s0sT/tDZVDjychJIXnHQ7HnOt63ZVU69/uV20QZ8bGDBecF5Wc3L3KbXBzLoC8ARde/j1ET2ga+vfVnUfJJC1OctkmzoQxA/RRqk42uB+AX9u5RXcLVaPMPFbCJBKqxvHoslWZNIxaTz+pHgL2J5c8J8fz5sh1DzizlJRz/TuK35dfIcnHLp708Q0/nCjVP5EkCEj1Ng5+76le5Ul46nSoqYCL4LYVKywWDVevwt1OUfAPN+DqE8sa8PO6cE/6aTWF2jXJXQ0Q3zUfJuUNd/auFpaAPFj2AvrzDrCz8cPT";
+const SAL="Utd1vpz9cXxHV8U7KtCOtg==",IV="8t3hChIDKMcsPEJo",DATOS="h0/R5pMZMqNUNUbwjNb8KiB1kU5Pn6Y3tWRcGuKuPQiOBTTGn6TpzEcHDB2MT8KL7MVsKJP2D5LC3uDg2BkSa5kkKPmu6Di8oOuFBRS73wykOKxDZilmOYz6o9VE6uL9c9sGXdAiC+yDSHOZoVVQ9MTkTEADv3RyrCm5X35PkoGeithxnV6gXMd+p+EhRGVpKXrY0d3BMZV0GnEncmHGuIObAIp/czqWAdYhTDmxMJ2XuXtFSxsW8CtsqoY3mYdVs2QGwA86V+eQH97Rxv9BkvvDwEQsy7/nkQxHwW/yOFIxNhcVaOS9LFr5mUzCEA3luk8MVWh6kRb7ubGfyOizABJaFIA2bxbWAGfZFbnn395oIyDzysuDyzo3HOz0R05cDBZiWXShfm2/2dAIFDnie3JciqbqGElFD0L/8a0AnS+IX0Zx29fnAkbZLrHE/60ePv9dPeXVQE+JVc6UP7E/8JT5vOH5rasr6rW1pvRK1iEPRnTiKEpnQ4w2CLAuyiXdlOQsuUN3ce++YCjb9Mro1p/jw2l2/bH0x09rC6ZDlnj/rrFAqXFHFGXGqeyIwKkfItLtdIMi72Cs1iylpaS/ti4+FkLNVBBVtKXKyVGuCZNK4dMIJv2aSqFWeLUTVUUdaTQoqipeDIzxsnlFrzhewpnHFLaP5HzrNembFOj696yvjsS6lbilkrqpABBQwlVuOBYhpWDRKel6Zq4fa5+rNXHDCT3wDbCO2CQOCaz+p9uMHXRkcTeQQlq//vpw3nbvSYySoOwxWAUG39LA/TnxXTsLeXb/q5N0LTsuG3vIvzG6cIl7DMkJT1aNYiGtIZoZfCoKcaxBidinYVLEBfoCMLWULZCnxogPhgo3VikUp/+1/lJovi5I/Ug+37J86bl5B69EXOa6u1CH4vBm4utWUNvMKXUFWzk5rT51fUub/uguazjpmj8u8mAs/Va8rwGLmNwKE+DjiQXwZ5hAqoJAvZ6I0rGhKMJsIo9sgTlRN+PpfUjmTu1wQx35e5PL3b750tk6X43omv6ongnqU9hw00Ju4lMhWVqS";
 const deB64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 async function abrir(clave){
   const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(clave),'PBKDF2',false,['deriveKey']);
@@ -44,4 +53,8 @@ document.getElementById('entrar').onclick=()=>intentar(document.getElementById('
 document.getElementById('clave').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('entrar').click();});
 const guardada=localStorage.getItem('clave-familia');
 if(guardada)intentar(guardada,false);
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+let avisoInstalar=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();avisoInstalar=e;document.getElementById('instalar').style.display='block';});
+document.getElementById('instalar').onclick=async()=>{if(!avisoInstalar)return;avisoInstalar.prompt();await avisoInstalar.userChoice;avisoInstalar=null;document.getElementById('instalar').style.display='none';};
 </script></body></html>
